@@ -38,6 +38,12 @@ I also ran a temperature sweep at 0.3 / 0.7 / 1.0 because I wanted to know if sa
 
 **If you only remember one thing: pick by measured reliability, not parameter count.**
 
+Full tables with confidence intervals, statistical tests, and caveats: [RESULTS.md](RESULTS.md)
+
+![Composite reliability scores for the 9 models, with 95% Wilson intervals](figures/composite_reliability.png)
+
+![Capability accuracy versus reliability composite for the 9 models](figures/capability_vs_reliability.png)
+
 ## Repo layout
 
 ```

@@ -40,6 +40,8 @@ I also ran a temperature sweep at 0.3 / 0.7 / 1.0 because I wanted to know if sa
 
 Full tables with confidence intervals, statistical tests, and caveats: [RESULTS.md](RESULTS.md)
 
+The paper PDF builds in CI on every paper change and is published to the rolling [paper-latest release](https://github.com/Praansu/small-agent-reliability/releases/tag/paper-latest).
+
 ![Composite reliability scores for the 9 models, with 95% Wilson intervals](figures/composite_reliability.png)
 
 ![Capability accuracy versus reliability composite for the 9 models](figures/capability_vs_reliability.png)
@@ -58,6 +60,7 @@ code/
   models/     ollama registry
   reliability/ metrics
   run_experiments.py
+  run_subset.py     documented 8-task sanity subset, see REPRODUCE.md
   analyze_results.py
   resume_temp_sweep.py  - temp sweep with checkpoints, because it takes forever
 data/

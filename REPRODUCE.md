@@ -21,6 +21,8 @@ pip install -r code/requirements.txt
 python code/run_subset.py --model llama3.2:3b
 ```
 
+With the toolkit installed (`pip install -e ".[eval]"` from the repo root) the same run is `sar-eval run --model llama3.2:3b`, and `sar-eval report data/raw/subset_llama3.2_3b.json` renders the report as a Markdown table. `sar-eval tasks` lists the full suite without running anything.
+
 Output is a JSON report (`data/raw/subset_llama3.2_3b.json`) with per-task
 pass/fail and scores, plus a printed summary like `llama3.2:3b: 4/8 correct`.
 Run it twice and diff the two files: the task set, seed, and decoding are

@@ -40,6 +40,22 @@ I also ran a temperature sweep at 0.3 / 0.7 / 1.0 because I wanted to know if sa
 
 Full tables with confidence intervals, statistical tests, and caveats: [RESULTS.md](RESULTS.md)
 
+## Run the subset yourself (sar-eval CLI)
+
+Install the toolkit from the repo root:
+
+```bash
+pip install -e ".[eval]"   # harness + ML deps; plain `pip install -e .` gives the stdlib-only core commands
+ollama pull llama3.2:3b    # needs a local Ollama server running
+sar-eval run --model llama3.2:3b
+sar-eval report data/raw/subset_llama3.2_3b.json
+sar-eval tasks             # list all 31 tasks, --json for machine-readable output
+```
+
+`run` executes the same fixed 8-task subset documented in [REPRODUCE.md](REPRODUCE.md) (greedy, seed 42, same harness and scoring), so its JSON report diffs directly against the recorded run. `report` renders any subset report, or several at once as a comparison table. Versions and changes: [CHANGELOG.md](CHANGELOG.md).
+
+Tests: `pip install -e ".[dev]"` then `pytest`. Use the `pytest` command, not `python -m pytest`: the top-level `code/` package shadows the stdlib `code` module while the repo root is on `sys.path`, which breaks pdb's import under `python -m pytest`.
+
 The paper PDF builds in CI on every paper change and is published to the rolling [paper-latest release](https://github.com/Praansu/small-agent-reliability/releases/tag/paper-latest).
 
 ![Composite reliability scores for the 9 models, with 95% Wilson intervals](figures/composite_reliability.png)
@@ -61,6 +77,7 @@ code/
   reliability/ metrics
   run_experiments.py
   run_subset.py     documented 8-task sanity subset, see REPRODUCE.md
+  cli.py            sar-eval command line (tasks, subset, run, report)
   analyze_results.py
   resume_temp_sweep.py  - temp sweep with checkpoints, because it takes forever
 data/
